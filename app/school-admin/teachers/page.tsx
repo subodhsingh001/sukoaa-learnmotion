@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/learning-api";
 import { Badge, Card, Empty, Loading, Page, PageHeader, Pager, Switch, useFlash } from "@/components/ui/kit";
@@ -40,6 +41,7 @@ export default function TeachersPage() {
     <Page>
       <PageHeader back={{ href: "/school-admin", label: "School administration" }} title="Teachers & permissions"
         subtitle="Decide what each teacher may do with books and learning content. Changes apply immediately." />
+      <div className="sk-toolbar" style={{display:"flex",gap:12,flexWrap:"wrap",marginBottom:16}}><Link className="sk-btn" href="/school-admin/teachers/manage">Teacher management</Link><Link className="sk-btn" href="/school-admin/teachers/assignments">Teacher assignments</Link><Link className="sk-btn" href="/school-admin/teachers/manage/new">+ Add teacher</Link><Link className="sk-btn" href="/school-admin/teachers/assignments/new">+ Add assignment</Link></div>
       {flash}
       <Card flush>
         <div className="sk-card-head"><div className="sk-toolbar" style={{ width: "100%" }}>

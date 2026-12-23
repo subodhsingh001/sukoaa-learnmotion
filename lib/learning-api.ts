@@ -3,6 +3,7 @@ const TOKEN_KEY = 'sukoaa:access_token';
 export function getToken() { return typeof window === 'undefined' ? null : sessionStorage.getItem(TOKEN_KEY); }
 export function setToken(token: string) { sessionStorage.setItem(TOKEN_KEY, token); }
 export function logout() { sessionStorage.removeItem(TOKEN_KEY); }
+export class ApiError extends Error { constructor(message: string, public status: number) { super(message); } }
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken();
   let response: Response;
@@ -17,12 +18,11 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   }
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
-    if (response.status === 401 && token && !path.startsWith('/auth/')) {
+    if (response.status === 401 && token && path === '/me' && getToken() === token) {
       logout();
-      throw new Error('Your session has expired. Please sign in again.');
     }
     const detail = Array.isArray(data.detail) ? data.detail.map((d: { msg?: string }) => d.msg).filter(Boolean).join('; ') : data.detail;
-    throw new Error(typeof detail === 'string' && detail ? detail : `Request failed (${response.status})`);
+    throw new ApiError(typeof detail === 'string' && detail ? detail : `Request failed (${response.status})`, response.status);
   }
   if (response.status === 204) return undefined as T;
   return response.json();

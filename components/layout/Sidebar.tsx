@@ -28,7 +28,8 @@ const SECTIONS: Section[] = [
   ]},
   { label: "School", items: [
     { name: "School Admin", href: "/school-admin", icon: ShieldCheck, roles: ["admin"] },
-    { name: "Teachers & Permissions", href: "/school-admin/teachers", icon: Users, roles: ["admin"] },
+    { name: "Teacher Management", href: "/school-admin/teachers", icon: Users, roles: ["admin"] },
+    { name: "Student Management", href: "/school-admin/students", icon: GraduationCap, roles: ["admin"] },
     { name: "Product Roadmap", href: "/roadmap", icon: Map, roles: ["admin"] },
   ]},
 ];
